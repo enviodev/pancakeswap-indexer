@@ -1,4 +1,4 @@
-import { Bundle, Token, BigDecimal, handlerContext } from "generated";
+import { Bundle, Token, BigDecimal, handlerContext } from "envio";
 import { ADDRESS_ZERO, ONE_BD, ZERO_BD, ZERO_BI } from "./constants";
 import { exponentToBigDecimal, safeDiv, isAddressInList } from "./index";
 import { NativeTokenDetails } from "./nativeTokenDetails";
@@ -34,8 +34,6 @@ export async function getNativePriceInUSD(
 ): Promise<BigDecimal> {
   const poolId = `${chainId}-${stablecoinWrappedNativePoolId}`;
   const stablecoinWrappedNativePool = await context.Pool.get(poolId);
-
-
 
   if (stablecoinWrappedNativePool) {
     return stablecoinIsToken0

@@ -103,7 +103,6 @@ export const getTokenMetadataEffect = experimental_createEffect(
     // Normalize address only for comparisons, not for cache keys
     const normalizedAddress = address.toLowerCase();
 
-
     try {
       // Handle native token
       if (normalizedAddress === ADDRESS_ZERO.toLowerCase()) {
@@ -113,7 +112,6 @@ export const getTokenMetadataEffect = experimental_createEffect(
           symbol: chainConfig.nativeTokenDetails.symbol,
           decimals: Number(chainConfig.nativeTokenDetails.decimals),
         };
-
 
         return result;
       }
@@ -210,7 +208,6 @@ export const getTokenMetadataEffect = experimental_createEffect(
       //   `Fetched metadata for token ${address} on chain ${chainId}`
       // );
 
-
       return result;
     } catch (error) {
       context.log.error(
@@ -225,7 +222,4 @@ export const getTokenMetadataEffect = experimental_createEffect(
     }
   }
 );
-
-
-
 

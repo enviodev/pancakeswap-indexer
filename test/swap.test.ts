@@ -1,8 +1,5 @@
 import assert from "assert";
-import { 
-    Bundle, Token, TestHelpers, BigDecimal, Factory, Pool, 
-    PancakeDayData, PoolDayData, PoolHourData, TokenDayData, TokenHourData
-} from 'generated';
+import { Bundle, Token, TestHelpers, BigDecimal, Factory, Pool, PancakeDayData, PoolDayData, PoolHourData, TokenDayData, TokenHourData } from "envio";
 import { convertTokenToDecimal, safeDiv } from '../src/handlers/utils';
 import { ZERO_BD } from '../src/handlers/utils/constants';
 import {

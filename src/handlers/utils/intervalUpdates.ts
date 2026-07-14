@@ -1,16 +1,5 @@
 import { ONE_BI, ZERO_BD, ZERO_BI } from './constants';
-import {
-    Bundle,
-    Factory,
-    handlerContext,
-    Pool,
-    PoolDayData,
-    PoolHourData,
-    Token,
-    TokenDayData,
-    TokenHourData,
-    PancakeDayData,
-} from 'generated';
+import { Bundle, Factory, handlerContext, Pool, PoolDayData, PoolHourData, Token, TokenDayData, TokenHourData, PancakeDayData } from "envio";
 
 export async function updatePancakeDayData(
     timestamp: number,

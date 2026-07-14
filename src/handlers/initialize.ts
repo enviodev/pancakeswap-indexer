@@ -1,10 +1,12 @@
-import { PancakeV3Pool, Token, Pool, Bundle } from "generated";
+import { indexer, PancakeV3Pool, Token, Pool, Bundle } from "envio";
 import { CHAIN_CONFIGS } from "./utils/chains";
 import { findNativePerToken, getNativePriceInUSD } from "./utils/pricing";
 import { updatePoolDayData, updatePoolHourData } from "./utils/intervalUpdates";
 
-PancakeV3Pool.Initialize.handlerWithLoader({
-    loader: async ({event, context}: {event: any, context: any}) => {
+indexer.onEvent(
+  { contract: "PancakeV3Pool", event: "Initialize" },
+  async ({ event, context }) => {
+    const loaderReturn = await (async ({event, context}: {event: any, context: any}) => {
         const poolId = `${event.chainId}-${event.srcAddress.toLowerCase()}`;
         const pool = await context.Pool.get(poolId);
         if (!pool) return;
@@ -16,81 +18,80 @@ PancakeV3Pool.Initialize.handlerWithLoader({
         ]);
 
         return [pool, ...res];
-    },
+    })({ event, context });
 
-    handler: async ({event, context, loaderReturn}: {event: any, context: any, loaderReturn: any}) => {
-        if (!loaderReturn) return;
+            if (!loaderReturn) return;
 
-        for (const entity of loaderReturn) {
-            if (!entity) return;
-        }
+            for (const entity of loaderReturn) {
+                if (!entity) return;
+            }
 
-        let [pool, bundle, token0, token1] = loaderReturn as [Pool, Bundle, Token, Token];
+            let [pool, bundle, token0, token1] = loaderReturn as [Pool, Bundle, Token, Token];
 
-        const {
-            stablecoinWrappedNativePoolId,
-            stablecoinIsToken0,
-            wrappedNativeAddress,
-            stablecoinAddresses,
-            minimumNativeLocked,
-        } = CHAIN_CONFIGS[event.chainId];
+            const {
+                stablecoinWrappedNativePoolId,
+                stablecoinIsToken0,
+                wrappedNativeAddress,
+                stablecoinAddresses,
+                minimumNativeLocked,
+            } = CHAIN_CONFIGS[event.chainId];
     
-        // update pool sqrt price and tick
-        pool = {
-            ...pool,
-            sqrtPrice: event.params.sqrtPriceX96,
-            tick: event.params.tick
-        };
+            // update pool sqrt price and tick
+            pool = {
+                ...pool,
+                sqrtPrice: event.params.sqrtPriceX96,
+                tick: event.params.tick
+            };
         
-        context.Pool.set(pool);
+            context.Pool.set(pool);
     
-        // update ETH price now that prices could have changed
-        bundle = {
-            ...bundle,
-            ethPriceUSD: await getNativePriceInUSD(
-                context, 
-                event.chainId, 
-                stablecoinWrappedNativePoolId, 
-                stablecoinIsToken0
-            )
-        };
+            // update ETH price now that prices could have changed
+            bundle = {
+                ...bundle,
+                ethPriceUSD: await getNativePriceInUSD(
+                    context, 
+                    event.chainId, 
+                    stablecoinWrappedNativePoolId, 
+                    stablecoinIsToken0
+                )
+            };
     
-        context.Bundle.set(bundle);
+            context.Bundle.set(bundle);
     
-        updatePoolDayData(event.block.timestamp, pool, context);
-        updatePoolHourData(event.block.timestamp, pool, context);
+            updatePoolDayData(event.block.timestamp, pool, context);
+            updatePoolHourData(event.block.timestamp, pool, context);
     
-        // update token prices
-        const [derivedETH_t0, derivedETH_t1] = await Promise.all([
-            findNativePerToken(
-                context,
-                token0,
-                bundle,
-                wrappedNativeAddress,
-                stablecoinAddresses,
-                minimumNativeLocked,
-            ),
-            findNativePerToken(
-                context,
-                token1,
-                bundle,
-                wrappedNativeAddress,
-                stablecoinAddresses,
-                minimumNativeLocked,
-            )
-        ]);
+            // update token prices
+            const [derivedETH_t0, derivedETH_t1] = await Promise.all([
+                findNativePerToken(
+                    context,
+                    token0,
+                    bundle,
+                    wrappedNativeAddress,
+                    stablecoinAddresses,
+                    minimumNativeLocked,
+                ),
+                findNativePerToken(
+                    context,
+                    token1,
+                    bundle,
+                    wrappedNativeAddress,
+                    stablecoinAddresses,
+                    minimumNativeLocked,
+                )
+            ]);
 
-        token0 = {
-            ...token0,
-            derivedETH: derivedETH_t0
-        };
+            token0 = {
+                ...token0,
+                derivedETH: derivedETH_t0
+            };
 
-        token1 = {
-            ...token1,
-            derivedETH: derivedETH_t1
-        };
+            token1 = {
+                ...token1,
+                derivedETH: derivedETH_t1
+            };
 
-        context.Token.set(token0);
-        context.Token.set(token1);
-    }
-});
+            context.Token.set(token0);
+            context.Token.set(token1);
+  }
+);
