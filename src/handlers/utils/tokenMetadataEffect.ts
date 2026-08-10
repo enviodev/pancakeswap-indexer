@@ -1,4 +1,4 @@
-import { experimental_createEffect, S } from "envio";
+import { createEffect, S } from "envio";
 import { createPublicClient, http, getContract, type PublicClient } from "viem";
 import { ADDRESS_ZERO } from "./constants";
 import { getChainConfig } from "./chains";
@@ -84,8 +84,9 @@ function sanitizeString(str: string): string {
 }
 
 // Create the token metadata effect
-export const getTokenMetadataEffect = experimental_createEffect(
+export const getTokenMetadataEffect = createEffect(
   {
+    rateLimit: false,
     name: "getTokenMetadata",
     input: {
       address: S.string,
