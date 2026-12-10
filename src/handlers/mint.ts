@@ -1,4 +1,4 @@
-import { indexer, PancakeV3Pool, Token, Pool, Bundle, Factory, Tick, BigDecimal } from "envio";
+import { indexer, Token, Pool, Bundle, Factory, Tick, BigDecimal } from "envio";
 import { convertTokenToDecimal, loadTransaction, fastExponentiation, safeDiv } from './utils/index';
 import { ONE_BI, ZERO_BI, ONE_BD } from './utils/constants';
 import { CHAIN_CONFIGS } from "./utils/chains";

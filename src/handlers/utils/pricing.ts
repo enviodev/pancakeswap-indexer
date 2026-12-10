@@ -1,4 +1,4 @@
-import { Bundle, Token, BigDecimal, handlerContext } from "envio";
+import { Bundle, Token, BigDecimal, EvmOnEventContext } from "envio";
 import { ADDRESS_ZERO, ONE_BD, ZERO_BD, ZERO_BI } from "./constants";
 import { exponentToBigDecimal, safeDiv, isAddressInList } from "./index";
 import { NativeTokenDetails } from "./nativeTokenDetails";
@@ -27,7 +27,7 @@ export function sqrtPriceX96ToTokenPrices(
 }
 
 export async function getNativePriceInUSD(
-  context: handlerContext,
+  context: EvmOnEventContext,
   chainId: number,
   stablecoinWrappedNativePoolId: string,
   stablecoinIsToken0: boolean
@@ -48,7 +48,7 @@ export async function getNativePriceInUSD(
  * @todo update to be derived ETH (add stablecoin estimates)
  **/
 export async function findNativePerToken(
-  context: handlerContext,
+  context: EvmOnEventContext,
   token: Token,
   bundle: Bundle,
   wrappedNativeAddress: string,

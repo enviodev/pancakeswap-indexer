@@ -1,4 +1,4 @@
-import { indexer, PancakeV3Factory, Bundle, Token, Pool } from "envio";
+import { indexer, Bundle, Token, Pool } from "envio";
 import { ZERO_BD, ZERO_BI, ONE_BI, ADDRESS_ZERO } from "./utils/constants";
 import { CHAIN_CONFIGS } from "./utils/chains";
 import { isAddressInList } from "./utils/index";
@@ -101,7 +101,7 @@ indexer.onEvent(
         factory.poolCount = factory.poolCount + ONE_BI;
 
         // Create token objects using the metadata we fetched in the loader
-        const tokens = [];
+        const tokens: Token[] = [];
 
         // Create token0
         if (token0RO) {
@@ -183,11 +183,11 @@ indexer.onEvent(
 
         // update white listed pools
         if (tokens[0].isWhitelisted) {
-          tokens[1].whitelistPools.push(pool.id);
+          tokens[1] = { ...tokens[1], whitelistPools: [...tokens[1].whitelistPools, pool.id] };
         }
 
         if (tokens[1].isWhitelisted) {
-          tokens[0].whitelistPools.push(pool.id);
+          tokens[0] = { ...tokens[0], whitelistPools: [...tokens[0].whitelistPools, pool.id] };
         }
 
         context.Pool.set(pool);

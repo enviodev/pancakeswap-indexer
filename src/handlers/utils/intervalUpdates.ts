@@ -1,11 +1,11 @@
 import { ONE_BI, ZERO_BD, ZERO_BI } from './constants';
-import { Bundle, Factory, handlerContext, Pool, PoolDayData, PoolHourData, Token, TokenDayData, TokenHourData, PancakeDayData } from "envio";
+import { Bundle, Factory, EvmOnEventContext, Pool, PoolDayData, PoolHourData, Token, TokenDayData, TokenHourData, PancakeDayData } from "envio";
 
 export async function updatePancakeDayData(
     timestamp: number,
     chainId: number,
     factory: Factory,
-    context: handlerContext
+    context: EvmOnEventContext
 ): Promise<PancakeDayData> {
     const dayNum = Math.floor(timestamp / 86400); // rounded
     const dayStartTimestamp = dayNum * 86400;
@@ -33,7 +33,7 @@ export async function updatePancakeDayData(
 export async function updatePoolDayData(
     timestamp: number, 
     pool: Pool, 
-    context: handlerContext
+    context: EvmOnEventContext
 ): Promise<PoolDayData> {
     const dayID = Math.floor(timestamp / 86400);
     const dayStartTimestamp = dayID * 86400;
@@ -87,7 +87,7 @@ export async function updatePoolDayData(
 export async function updatePoolHourData(
     timestamp: number, 
     pool: Pool,
-    context: handlerContext
+    context: EvmOnEventContext
 ): Promise<PoolHourData> {
     const hourIndex = Math.floor(timestamp / 3600); // get unique hour within unix history
     const hourStartUnix = hourIndex * 3600; // want the rounded effect
@@ -147,7 +147,7 @@ export async function updateTokenDayData(
     timestamp: number, 
     token: Token, 
     bundle: Bundle,
-    context: handlerContext
+    context: EvmOnEventContext
 ): Promise<TokenDayData> {
     const dayID = Math.floor(timestamp / 86400);
     const dayStartTimestamp = dayID * 86400;
@@ -195,7 +195,7 @@ export async function updateTokenHourData(
     timestamp: number,
     token: Token,
     bundle: Bundle,
-    context: handlerContext
+    context: EvmOnEventContext
 ): Promise<TokenHourData> {
     const hourIndex = Math.floor(timestamp / 3600); // get unique hour within unix history
     const hourStartUnix = hourIndex * 3600; // want the rounded effect

@@ -1,4 +1,4 @@
-import { indexer, PancakeV3Pool, Token, Pool, Bundle } from "envio";
+import { indexer, Token, Pool, Bundle } from "envio";
 import { CHAIN_CONFIGS } from "./utils/chains";
 import { findNativePerToken, getNativePriceInUSD } from "./utils/pricing";
 import { updatePoolDayData, updatePoolHourData } from "./utils/intervalUpdates";
